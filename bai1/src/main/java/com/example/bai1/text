@@ -1,0 +1,35 @@
+PHÂN TÍCH
+
+1. Tại sao thiếu hibernate.dialect khiến Hibernate không thể khởi động?
+
+Thuộc tính hibernate.dialect dùng để xác định loại hệ quản trị cơ sở dữ liệu (Database) mà ứng dụng đang sử dụng
+ ví dụ như MySQL, PostgreSQL, SQL Server,...
+
+Mỗi loại Database có cú pháp SQL và cách xử lý dữ liệu khác nhau. Hibernate cần biết chính xác loại Database để:
+- Sinh câu lệnh SQL phù hợp
+- Ánh xạ kiểu dữ liệu Java sang kiểu dữ liệu trong Database
+- Xử lý các tính năng như tự tăng ID (AUTO_INCREMENT, IDENTITY,...)
+
+Khi không cấu hình hibernate.dialect:
+- Hibernate không biết phải dùng cú pháp SQL nào
+- Không thể generate các câu lệnh tạo bảng hoặc truy vấn
+- Dẫn đến lỗi ngay khi khởi động với thông báo: "Hibernate Dialect must be explicitly set"
+
+=> Kết luận: Thiếu hibernate.dialect khiến Hibernate không thể xác định Database, do đó không thể hoạt động.
+
+
+2. Thuộc tính giúp Hibernate tự động tạo bảng từ Java Class
+
+Thuộc tính:
+hibernate.hbm2ddl.auto
+
+Thuộc tính này dùng để điều khiển việc Hibernate tự động tạo hoặc cập nhật cấu trúc bảng trong Database
+dựa trên các Entity (Java Class).
+
+Các giá trị thường dùng:
+- create: Xóa bảng cũ và tạo lại từ đầu
+- update: Cập nhật bảng theo Entity (thêm cột nếu thiếu)
+- create-drop: Tạo bảng khi start, xóa khi stop
+- validate: Chỉ kiểm tra, không thay đổi Database
+
+
